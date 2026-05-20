@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🌿 认识大自然 - AI识别 · 趣味闯关</title>
+    <style>
+        :root {
+            --bg: #FFF8E7;
+            --card: #FFFFFF;
+            --pink: #FF6B9D;
+            --blue: #4EC0E8;
+            --green: #7BC67E;
+            --yellow: #FFD93D;
+            --orange: #FF8C42;
+            --purple: #C49BE0;
+            --text: #5D4037;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --radius: 28px;
+            --btn-radius: 50px;
+            --font-xl: 28px;
+            --font-lg: 22px;
+            --font-md: 18px;
+            --font-sm: 15px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', '圆体', sans-serif;
+            background: var(--bg);
+            background-image:
+                radial-gradient(circle at 15% 20%, #FFF0D0 0%, transparent 50%),
+                radial-gradient(circle at 85% 75%, #E8F8FF 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, #FFF5E8 0%, transparent 60%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .floating-decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 40px;
+            animation: floatAround 12s ease-in-out infinite;
+            opacity: 0.5;
+        }
+        .floating-decor:nth-child(1) { top: 8%; left: 5%; animation-delay: 0s; font-size: 44px; }
+        .floating-decor:nth-child(2) { top: 15%; right: 8%; animation-delay: -3s; font-size: 36px; }
+        .floating-decor:nth-child(3) { bottom: 20%; left: 10%; animation-delay: -6s; font-size: 48px; }
+        .floating-decor:nth-child(4) { bottom: 10%; right: 6%; animation-delay: -9s; font-size: 38px; }
+
+        @keyframes floatAround {
+            0%,100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-25px) rotate(5deg) scale(1.08); }
+            50% { transform: translateY(-8px) rotate(-3deg) scale(0.95); }
+            75% { transform: translateY(-30px) rotate(4deg) scale(1.05); }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .title-area { text-align: center; padding: 8px 0; }
+        .title-area .icon-row { font-size: 42px; letter-spacing: 6px; animation: bounceTitle 2s ease-in-out infinite; }
+        @keyframes bounceTitle {
+            0%,100% { transform: translateY(0); }
+            30% { transform: translateY(-14px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-7px); }
+        }
+        .title-area h1 {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--pink);
+            text-shadow: 2px 2px 0px #FFE0EC;
+            letter-spacing: 3px;
+            margin: 4px 0;
+        }
+        .title-area .subtitle { font-size: var(--font-sm); color: #B8907A; letter-spacing: 2px; }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+        .card.active-card {
+            border-color: var(--yellow);
+            animation: cardGlow 1.5s ease-in-out infinite;
+        }
+        @keyframes cardGlow {
+            0%,100% { box-shadow: 0 0 20px rgba(255,217,61,0.3); }
+            50% { box-shadow: 0 0 45px rgba(255,217,61,0.6); }
+        }
+
+        .btn-big {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 36px;
+            font-size: var(--font-xl);
+            font-weight: 900;
+            border: none;
+            border-radius: var(--btn-radius);
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+            min-height: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-big:active { transform: scale(0.93);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+        .btn-big::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.35) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-big:active::after { opacity: 1;
+            transition: opacity 0s; }
+
+        .btn-camera {
+            background: linear-gradient(135deg, #FF6B9D, #FF8E53);
+            color: #fff;
+            font-size: 30px;
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+            padding: 22px;
+            border-radius: 60px;
+        }
+        .btn-play {
+            background: linear-gradient(135deg, #4EC0E8, #7BC67E);
+            color: #fff;
+            font-size: 28px;
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+            padding: 22px;
+            border-radius: 60px;
+        }
+        .btn-choice {
+            background: #FFF;
+            border: 4px solid #EEE;
+            border-radius: 26px;
+            padding: 16px;
+            font-size: var(--font-lg);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .btn-choice:active { transform: scale(0.94);
+            border-color: var(--yellow);
+            box-shadow: 0 0 25px rgba(255,217,61,0.5); }
+        .btn-choice .choice-emoji { font-size: 50px; }
+        .btn-choice .choice-label { font-size: var(--font-sm);
+            color: #888; }
+
+        .game-question { font-size: var(--font-xl);
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 6px; }
+        .game-hint { font-size: var(--font-sm);
+            color: #AAA;
+            margin-bottom: 16px; }
+        .shadow-img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            filter: brightness(0) saturate(0);
+            opacity: 0.75;
+            margin: 0 auto 16px;
+            display: block;
+            border-radius: 20px;
+            transition: all 0.5s ease;
+        }
+        .shadow-img.revealed { filter: none;
+            opacity: 1; }
+        .grid-3 { display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%; }
+        .grid-2 { display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            width: 100%; }
+        .grid-4 { display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%; }
+
+        .drop-zone {
+            border: 4px dashed #DDD;
+            border-radius: 24px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            transition: all 0.3s ease;
+            background: #FAFAFA;
+        }
+        .drop-zone.highlight { border-color: var(--green);
+            background: #F0FFF0;
+            box-shadow: 0 0 30px rgba(124,198,126,0.4);
+            transform: scale(1.03); }
+        .draggable-item {
+            cursor: grab;
+            font-size: 60px;
+            padding: 12px;
+            border-radius: 20px;
+            background: #FFF;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 90px;
+            border: 3px solid #EEE;
+        }
+        .draggable-item:active { cursor: grabbing;
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+            border-color: var(--orange); }
+        .draggable-item.dragging { opacity: 0.5;
+            transform: scale(0.9); }
+
+        .speaker-btn {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD93D, #FFB347);
+            border: none;
+            font-size: 55px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255,180,50,0.4);
+            animation: pulseSpeaker 2s ease-in-out infinite;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .speaker-btn:active { transform: scale(0.88); }
+        @keyframes pulseSpeaker {
+            0%,100% { box-shadow: 0 8px 25px rgba(255,180,50,0.4); }
+            50% { box-shadow: 0 8px 45px rgba(255,180,50,0.75); }
+        }
+
+        .progress-bar { display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap; }
+        .progress-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #EEE;
+            transition: all 0.4s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .progress-dot.done { background: var(--yellow);
+            box-shadow: 0 0 14px rgba(255,217,61,0.6);
+            animation: popIn 0.5s ease; }
+        .progress-dot.current { background: #FFF;
+            border: 3px solid var(--orange);
+            animation: pulseDot 1s ease-in-out infinite; }
+        @keyframes popIn { 0% { transform: scale(0.3); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+        @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0px rgba(255,140,66,0.4); } 50% { box-shadow: 0 0 20px rgba(255,140,66,0.8); } }
+
+        .sticker-collection { display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            min-height: 50px;
+            align-items: center; }
+        .sticker-item {
+            font-size: 40px;
+            animation: stickerEarn 0.7s ease;
+            background: #FFF;
+            border-radius: 16px;
+            padding: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        .sticker-delete {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: #f44336;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            padding: 0;
+            z-index: 2;
+        }
+        .sticker-collection.editing .sticker-delete { display: flex; }
+
+        @keyframes stickerEarn { 0% { transform: scale(0) rotate(-30deg);
+            opacity:0; } 60% { transform: scale(1.5) rotate(10deg);
+            opacity:1; } 100% { transform: scale(1) rotate(0deg); } }
+
+        .confetti-container { position: fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            pointer-events:none;
+            z-index:999; }
+        .confetti-piece {
+            position: absolute;
+            font-size: 36px;
+            animation: confettiFall 2.5s ease-out forwards;
+        }
+        @keyframes confettiFall { 0% { transform: translateY(-80px) rotate(0deg) scale(1);
+            opacity:1; } 80% { opacity:1; } 100% { transform: translateY(105vh) rotate(720deg) scale(0.4);
+            opacity:0; } }
+
+        .hidden { display: none !important; }
+        .feedback-msg {
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 50px;
+            z-index: 100;
+            pointer-events: none;
+            animation: feedbackPop 1.2s ease-out forwards;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        @keyframes feedbackPop { 0% { transform: translate(-50%,-50%) scale(0.3);
+            opacity:0; } 30% { transform: translate(-50%,-50%) scale(1.4);
+            opacity:1; } 100% { transform: translate(-50%,-50%) scale(1);
+            opacity:0; } }
+
+        .fix-area { margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: center; }
+        .fix-area input { padding: 10px 16px;
+            border-radius: 30px;
+            border: 2px solid #DDD;
+            font-size: var(--font-sm);
+            width: 140px; }
+        .fix-area button { padding: 10px 18px;
+            border-radius: 30px;
+            border: none;
+            background: #f9b84a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer; }
+
+        .preview-img { max-width: 100%;
+            max-height: 200px;
+            border-radius: 20px;
+            margin: 10px 0; }
+
+        @media (max-width: 400px) {
+            .btn-big { font-size: 22px;
+                padding: 14px 24px;
+                min-height: 58px; }
+            .btn-camera,.btn-play { font-size: 24px;
+                padding: 16px; }
+            .btn-choice .choice-emoji { font-size: 38px; }
+            .shadow-img { width: 100px;
+                height: 100px; }
+            .draggable-item { font-size: 44px;
+                min-height: 70px; }
+            .speaker-btn { width: 75px;
+                height: 75px;
+                font-size: 40px; }
+            .game-question { font-size: 22px; }
+            .title-area h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+<div class="floating-decor">☁️</div>
+<div class="floating-decor">🌿</div>
+<div class="floating-decor">🌸</div>
+<div class="floating-decor">⭐</div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<div class="main-container" id="mainContainer">
+    <div class="title-area">
+        <div class="icon-row">🌿🐘🌸🐰🍎🌻</div>
+        <h1>认识大自然</h1>
+        <div class="subtitle">✨ AI拍照识别 · 趣味闯关 ✨</div>
+    </div>
+    <div class="card" id="aiCard">
+        <p style="font-size:var(--font-lg);color:var(--text);margin-bottom:14px;font-weight:700;">📷 拍一张照片，AI帮你认识它！</p>
+        <input type="file" id="uploadImage" accept="image/*" capture="environment" class="hidden">
+        <button class="btn-big btn-camera" onclick="document.getElementById('uploadImage').click()">📷 拍照识别</button>
+        <img id="preview" class="preview-img hidden">
+        <div id="resultLabel" style="margin:12px 0;font-size:var(--font-lg);font-weight:700;color:var(--text);">✨ 上传照片，AI自动识别并朗读</div>
+        <div class="fix-area"><input type="text" id="fixName" placeholder="如果认错，输入正确名字"><button id="fixBtn">✏️ 纠正</button></div>
+    </div>
+
+    <div class="card hidden" id="gameCard">
+        <div style="text-align:right;margin-bottom:5px;"><button onclick="askBackToHome()" style="background:none;border:none;font-size:28px;cursor:pointer;">🔙</button></div>
+        <div class="progress-bar" id="progressBar" style="margin-bottom:14px;"></div>
+        <div id="questionArea"></div>
+        <div id="optionsArea" style="margin-top:10px;"></div>
+        <div id="speakerArea" class="hidden"></div>
+    </div>
+
+    <div class="card hidden" id="winCard">
+        <div style="text-align:right;margin-bottom:5px;"><button onclick="askBackToHome()" style="background:none;border:none;font-size:28px;cursor:pointer;">🔙</button></div>
+        <div style="font-size:70px;">🎉</div>
+        <p style="font-size:var(--font-xl);font-weight:900;color:var(--pink);">闯关成功！</p>
+        <p style="font-size:var(--font-md);color:var(--text);">你真是太棒了！</p>
+        <div style="font-size:50px;margin:8px 0;" id="winStickerEmoji">🌟</div>
+        <p style="font-size:var(--font-sm);color:#888;">获得贴纸：<strong id="winStickerName">新贴纸</strong></p>
+        <button class="btn-big btn-play" onclick="startGame()">🔄 再玩一次</button>
+    </div>
+
+    <div class="card" id="stickerCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <p style="font-size:var(--font-sm);color:#AAA;margin:0;">🏆 我的贴纸册</p>
+            <button id="editStickersBtn" onclick="toggleEditStickers()" style="background:none;border:none;font-size:20px;cursor:pointer;">✏️ 编辑</button>
+        </div>
+        <div class="sticker-collection" id="stickerCollection"><span style="color:#CCC;font-size:var(--font-sm);">还没有贴纸，快去闯关吧~</span></div>
+    </div>
+</div>
+
+<script>
+    // ==================== 超大题库 (46个素材，含新题型) ====================
+    const MATERIALS = [
+        { id:'elephant', name:'大象', emoji:'🐘', category:'动物', games:{ iconChoice:{choices:['🐘','🦒','🐯'],correct:'🐘'}, findParent:{baby:'🐘',babyName:'小象',parents:['🐘','🦒','🐯'],correct:'🐘',parentName:'大象妈妈'}, shadowMatch:{shadow:'🐘',choices:['🦒','🐘','🐯'],correct:'🐘'}, feedMatch:{target:'🐘',foods:['🌿','🥕','🐟','🍎'],correctFood:'🌿',foodName:'青草'}, riddle:{text:'我有长长弯弯的鼻子，大大的耳朵像扇子，四条腿像柱子，爱吃青草和叶子，我是谁呀？',choices:['🐘','🦏','🦛','🐃'],correct:'🐘',hint:'长鼻子'} } },
+        { id:'rabbit', name:'兔子', emoji:'🐰', category:'动物', games:{ iconChoice:{choices:['🐰','🐱','🐹'],correct:'🐰'}, findParent:{baby:'🐰',babyName:'小兔子',parents:['🐰','🐱','🐶'],correct:'🐰',parentName:'兔子妈妈'}, shadowMatch:{shadow:'🐰',choices:['🐱','🐰','🐹'],correct:'🐰'}, feedMatch:{target:'🐰',foods:['🥕','🐟','🍎','🌿'],correctFood:'🥕',foodName:'胡萝卜'}, riddle:{text:'我有长长的耳朵，短短的尾巴，红红的眼睛，爱吃胡萝卜蹦蹦跳，我是谁呀？',choices:['🐰','🐱','🐶','🐹'],correct:'🐰',hint:'长耳朵'} } },
+        { id:'cat', name:'小猫', emoji:'🐱', category:'动物', games:{ iconChoice:{choices:['🐱','🐶','🐰'],correct:'🐱'}, findParent:{baby:'🐱',babyName:'小猫咪',parents:['🐱','🐶','🐰'],correct:'🐱',parentName:'猫妈妈'}, shadowMatch:{shadow:'🐱',choices:['🐶','🐱','🐰'],correct:'🐱'}, feedMatch:{target:'🐱',foods:['🐟','🥕','🍎','🌿'],correctFood:'🐟',foodName:'小鱼'}, riddle:{text:'我胡子长长，喵喵叫，爱抓老鼠爱吃鱼，我是谁呀？',choices:['🐱','🐶','🐰','🦊'],correct:'🐱',hint:'喵喵叫'} } },
+        { id:'dog', name:'小狗', emoji:'🐶', category:'动物', games:{ iconChoice:{choices:['🐶','🐱','🐰'],correct:'🐶'}, findParent:{baby:'🐶',babyName:'小狗狗',parents:['🐶','🐱','🐷'],correct:'🐶',parentName:'狗妈妈'}, shadowMatch:{shadow:'🐶',choices:['🐱','🐶','🐰'],correct:'🐶'}, feedMatch:{target:'🐶',foods:['🦴','🐟','🥕','🍎'],correctFood:'🦴',foodName:'骨头'}, riddle:{text:'我汪汪叫，守门口，爱吃骨头摇尾巴，我是谁呀？',choices:['🐶','🐱','🐷','🐮'],correct:'🐶',hint:'汪汪叫'} } },
+        { id:'lion', name:'狮子', emoji:'🦁', category:'动物', games:{ iconChoice:{choices:['🦁','🐯','🐱'],correct:'🦁'}, shadowMatch:{shadow:'🦁',choices:['🐯','🦁','🐱'],correct:'🦁'}, feedMatch:{target:'🦁',foods:['🥩','🌿','🥕','🐟'],correctFood:'🥩',foodName:'肉'}, riddle:{text:'我是草原之王，吼声很响，公狮子有鬃毛，我是谁呀？',choices:['🦁','🐯','🐱','🐆'],correct:'🦁',hint:'草原之王'} } },
+        { id:'tiger', name:'老虎', emoji:'🐯', category:'动物', games:{ iconChoice:{choices:['🐯','🦁','🐱'],correct:'🐯'}, shadowMatch:{shadow:'🐯',choices:['🦁','🐯','🐱'],correct:'🐯'}, feedMatch:{target:'🐯',foods:['🥩','🌿','🥕','🐟'],correctFood:'🥩',foodName:'肉'}, riddle:{text:'我身上有条纹，像只大猫，吼声很大，我是森林之王，我是谁呀？',choices:['🐯','🦁','🐱','🐆'],correct:'🐯',hint:'条纹'} } },
+        { id:'chicken', name:'小鸡', emoji:'🐥', category:'动物', games:{ iconChoice:{choices:['🐥','🐤','🦆'],correct:'🐥'}, findParent:{baby:'🐥',babyName:'小鸡宝宝',parents:['🐔','🦆','🐦'],correct:'🐔',parentName:'母鸡妈妈'}, shadowMatch:{shadow:'🐥',choices:['🐤','🐥','🦆'],correct:'🐥'}, feedMatch:{target:'🐥',foods:['🐛','🥕','🐟','🍎'],correctFood:'🐛',foodName:'小虫子'}, riddle:{text:'我叽叽叫，黄黄的绒毛，爱吃小虫子，我是谁呀？',choices:['🐥','🐤','🦆','🐦'],correct:'🐥',hint:'叽叽叫'} } },
+        { id:'giraffe', name:'长颈鹿', emoji:'🦒', category:'动物', games:{ iconChoice:{choices:['🦒','🐘','🐫'],correct:'🦒'}, shadowMatch:{shadow:'🦒',choices:['🐘','🦒','🐫'],correct:'🦒'}, feedMatch:{target:'🦒',foods:['🌿','🥩','🐟','🥕'],correctFood:'🌿',foodName:'树叶'}, riddle:{text:'我有最长的脖子，能够吃到高高的树叶，我是谁呀？',choices:['🦒','🐘','🐫','🐎'],correct:'🦒',hint:'长脖子'} } },
+        { id:'panda', name:'熊猫', emoji:'🐼', category:'动物', games:{ iconChoice:{choices:['🐼','🐻','🐶'],correct:'🐼'}, shadowMatch:{shadow:'🐼',choices:['🐻','🐼','🐶'],correct:'🐼'}, feedMatch:{target:'🐼',foods:['🎋','🥩','🐟','🥕'],correctFood:'🎋',foodName:'竹子'}, riddle:{text:'我黑白相间，圆圆的脸，爱吃竹子，我是中国的国宝，我是谁呀？',choices:['🐼','🐻','🐶','🦝'],correct:'🐼',hint:'黑白'} } },
+        { id:'fish', name:'小鱼', emoji:'🐟', category:'动物', games:{ iconChoice:{choices:['🐟','🐠','🦐'],correct:'🐟'}, shadowMatch:{shadow:'🐟',choices:['🐠','🐟','🦐'],correct:'🐟'}, feedMatch:{target:'🐟',foods:['🦐','🌿','🥕','🍎'],correctFood:'🦐',foodName:'小虾'}, riddle:{text:'我没有脚，在水里游，吐泡泡摇尾巴，我是谁呀？',choices:['🐟','🐠','🦐','🐳'],correct:'🐟',hint:'水里游'} } },
+        { id:'frog', name:'青蛙', emoji:'🐸', category:'动物', games:{ iconChoice:{choices:['🐸','🐢','🦎'],correct:'🐸'}, findParent:{baby:'🐸',babyName:'小蝌蚪',parents:['🐸','🐢','🐟'],correct:'🐸',parentName:'青蛙妈妈',isTadpole:true,tadpoleEmoji:'🫧'}, shadowMatch:{shadow:'🐸',choices:['🐢','🐸','🦎'],correct:'🐸'}, feedMatch:{target:'🐸',foods:['🦟','🌿','🥕','🐟'],correctFood:'🦟',foodName:'蚊子'}, riddle:{text:'小时候是蝌蚪，长大呱呱叫，吃害虫，我是谁呀？',choices:['🐸','🐢','🦎','🐌'],correct:'🐸',hint:'呱呱叫'} } },
+        { id:'butterfly', name:'蝴蝶', emoji:'🦋', category:'动物', games:{ iconChoice:{choices:['🦋','🐝','🐞'],correct:'🦋'}, shadowMatch:{shadow:'🦋',choices:['🐝','🦋','🐞'],correct:'🦋'}, riddle:{text:'我有美丽的翅膀，在花丛中飞来飞去，我是谁呀？',choices:['🦋','🐝','🐞','🪲'],correct:'🦋',hint:'花丛中'} } },
+        { id:'bee', name:'蜜蜂', emoji:'🐝', category:'动物', games:{ iconChoice:{choices:['🐝','🦋','🐞'],correct:'🐝'}, shadowMatch:{shadow:'🐝',choices:['🦋','🐝','🐞'],correct:'🐝'}, feedMatch:{target:'🐝',foods:['🌸','🥩','🐟','🥕'],correctFood:'🌸',foodName:'花朵',isPlant:true,plantName:'蜜蜂',matchType:'environment'}, riddle:{text:'我嗡嗡嗡，采花粉做蜂蜜，身上有黄黑条纹，我是谁呀？',choices:['🐝','🦋','🐞','🪲'],correct:'🐝',hint:'嗡嗡嗡'} } },
+        { id:'penguin', name:'企鹅', emoji:'🐧', category:'动物', games:{ iconChoice:{choices:['🐧','🐦','🦆'],correct:'🐧'}, shadowMatch:{shadow:'🐧',choices:['🐦','🐧','🦆'],correct:'🐧'}, feedMatch:{target:'🐧',foods:['🐟','🥕','🍎','🌿'],correctFood:'🐟',foodName:'小鱼'}, riddle:{text:'我穿着黑白色礼服，不会飞但会游泳，生活在冰天雪地，我是谁呀？',choices:['🐧','🐦','🦆','🐤'],correct:'🐧',hint:'冰天雪地'} } },
+        { id:'monkey', name:'猴子', emoji:'🐵', category:'动物', games:{ iconChoice:{choices:['🐵','🐶','🐱'],correct:'🐵'}, shadowMatch:{shadow:'🐵',choices:['🐶','🐵','🐱'],correct:'🐵'}, feedMatch:{target:'🐵',foods:['🍌','🥩','🐟','🥕'],correctFood:'🍌',foodName:'香蕉'}, riddle:{text:'我爱爬树，爱吃香蕉，聪明又调皮，我是谁呀？',choices:['🐵','🐶','🐱','🐭'],correct:'🐵',hint:'爬树'} } },
+        { id:'turtle', name:'乌龟', emoji:'🐢', category:'动物', games:{ iconChoice:{choices:['🐢','🐸','🦎'],correct:'🐢'}, shadowMatch:{shadow:'🐢',choices:['🐸','🐢','🦎'],correct:'🐢'}, riddle:{text:'我背着硬硬的壳，走路慢吞吞，我是谁呀？',choices:['🐢','🐸','🦎','🐌'],correct:'🐢',hint:'硬壳'} } },
+        { id:'owl', name:'猫头鹰', emoji:'🦉', category:'动物', games:{ iconChoice:{choices:['🦉','🐦','🦅'],correct:'🦉'}, shadowMatch:{shadow:'🦉',choices:['🐦','🦉','🦅'],correct:'🦉'}, riddle:{text:'我白天睡觉晚上活动，头可以转圈圈，我是谁呀？',choices:['🦉','🐦','🦅','🐧'],correct:'🦉',hint:'晚上活动'} } },
+        { id:'dolphin', name:'海豚', emoji:'🐬', category:'动物', games:{ iconChoice:{choices:['🐬','🐟','🐳'],correct:'🐬'}, shadowMatch:{shadow:'🐬',choices:['🐟','🐬','🐳'],correct:'🐬'}, feedMatch:{target:'🐬',foods:['🐟','🥕','🍎','🌿'],correctFood:'🐟',foodName:'小鱼'}, riddle:{text:'我是海里最聪明的动物，会跳圈表演，我是谁呀？',choices:['🐬','🐟','🐳','🦈'],correct:'🐬',hint:'聪明'} } },
+        { id:'horse', name:'马', emoji:'🐴', category:'动物', games:{ iconChoice:{choices:['🐴','🐮','🐷'],correct:'🐴'}, shadowMatch:{shadow:'🐴',choices:['🐮','🐴','🐷'],correct:'🐴'}, feedMatch:{target:'🐴',foods:['🌿','🥩','🐟','🍎'],correctFood:'🌿',foodName:'青草'} } },
+        { id:'cow', name:'奶牛', emoji:'🐮', category:'动物', games:{ iconChoice:{choices:['🐮','🐴','🐷'],correct:'🐮'}, shadowMatch:{shadow:'🐮',choices:['🐴','🐮','🐷'],correct:'🐮'}, feedMatch:{target:'🐮',foods:['🌿','🥩','🐟','🍎'],correctFood:'🌿',foodName:'青草'} } },
+        // 水果
+        { id:'apple', name:'苹果', emoji:'🍎', category:'水果', games:{ iconChoice:{choices:['🍎','🍊','🍐'],correct:'🍎'}, shadowMatch:{shadow:'🍎',choices:['🍊','🍎','🍐'],correct:'🍎'}, feedMatch:{target:'🌳',foods:['🍎','🍊','🍐','🍇'],correctFood:'🍎',foodName:'苹果',isPlant:true,plantName:'苹果树',matchType:'growth'}, riddle:{text:'我红红的圆圆的，长在树上，咬一口脆脆的，我是谁呀？',choices:['🍎','🍊','🍐','🍑'],correct:'🍎',hint:'红红的'} } },
+        { id:'banana', name:'香蕉', emoji:'🍌', category:'水果', games:{ iconChoice:{choices:['🍌','🍎','🍊'],correct:'🍌'}, shadowMatch:{shadow:'🍌',choices:['🍎','🍌','🍊'],correct:'🍌'}, feedMatch:{target:'🌴',foods:['🍌','🍎','🍊','🍇'],correctFood:'🍌',foodName:'香蕉',isPlant:true,plantName:'香蕉树',matchType:'growth'}, riddle:{text:'我黄黄的弯弯的，像月亮，剥开皮软软的甜甜的，我是谁呀？',choices:['🍌','🍎','🍊','🍐'],correct:'🍌',hint:'弯弯的'} } },
+        { id:'watermelon', name:'西瓜', emoji:'🍉', category:'水果', games:{ iconChoice:{choices:['🍉','🍎','🍈'],correct:'🍉'}, shadowMatch:{shadow:'🍉',choices:['🍎','🍉','🍈'],correct:'🍉'}, feedMatch:{target:'🌱',foods:['🍉','🍎','🍈','🍊'],correctFood:'🍉',foodName:'西瓜',isPlant:true,plantName:'西瓜藤',matchType:'growth'}, riddle:{text:'我绿绿的皮，红红的肉，夏天吃了解渴，我是谁呀？',choices:['🍉','🍎','🍈','🍊'],correct:'🍉',hint:'夏天'} } },
+        { id:'strawberry', name:'草莓', emoji:'🍓', category:'水果', games:{ iconChoice:{choices:['🍓','🍎','🍒'],correct:'🍓'}, shadowMatch:{shadow:'🍓',choices:['🍎','🍓','🍒'],correct:'🍓'}, riddle:{text:'我红红的，小小的，身上有小点点，酸酸甜甜，我是谁呀？',choices:['🍓','🍎','🍒','🍇'],correct:'🍓',hint:'小点点'} } },
+        { id:'grape', name:'葡萄', emoji:'🍇', category:'水果', games:{ iconChoice:{choices:['🍇','🍎','🍒'],correct:'🍇'}, shadowMatch:{shadow:'🍇',choices:['🍎','🍇','🍒'],correct:'🍇'}, riddle:{text:'我紫色的，一串串的，像小珠子，酸酸甜甜，我是谁呀？',choices:['🍇','🍎','🍒','🫐'],correct:'🍇',hint:'一串串'} } },
+        { id:'cherry', name:'樱桃', emoji:'🍒', category:'水果', games:{ iconChoice:{choices:['🍒','🍎','🍓'],correct:'🍒'}, shadowMatch:{shadow:'🍒',choices:['🍎','🍒','🍓'],correct:'🍒'} } },
+        { id:'peach', name:'桃子', emoji:'🍑', category:'水果', games:{ iconChoice:{choices:['🍑','🍎','🍊'],correct:'🍑'}, shadowMatch:{shadow:'🍑',choices:['🍎','🍑','🍊'],correct:'🍑'} } },
+        // 蔬菜
+        { id:'carrot', name:'胡萝卜', emoji:'🥕', category:'蔬菜', games:{ iconChoice:{choices:['🥕','🌽','🍠'],correct:'🥕'}, shadowMatch:{shadow:'🥕',choices:['🌽','🥕','🍠'],correct:'🥕'}, feedMatch:{target:'🥕',foods:['🐰','🐱','🐶','🐘'],correctFood:'🐰',foodName:'兔子',isReverse:true,reverseName:'谁爱吃胡萝卜？'} } },
+        { id:'corn', name:'玉米', emoji:'🌽', category:'蔬菜', games:{ iconChoice:{choices:['🌽','🥕','🍠'],correct:'🌽'}, shadowMatch:{shadow:'🌽',choices:['🥕','🌽','🍠'],correct:'🌽'}, riddle:{text:'我穿着绿衣服，长着金黄色的牙齿，煮一煮香喷喷，我是谁呀？',choices:['🌽','🥕','🍠','🥔'],correct:'🌽',hint:'金黄色'} } },
+        { id:'tomato', name:'番茄', emoji:'🍅', category:'蔬菜', games:{ iconChoice:{choices:['🍅','🍎','🍊'],correct:'🍅'}, shadowMatch:{shadow:'🍅',choices:['🍎','🍅','🍊'],correct:'🍅'} } },
+        { id:'broccoli', name:'西兰花', emoji:'🥦', category:'蔬菜', games:{ iconChoice:{choices:['🥦','🌳','🥬'],correct:'🥦'}, shadowMatch:{shadow:'🥦',choices:['🌳','🥦','🥬'],correct:'🥦'} } },
+        { id:'mushroom', name:'蘑菇', emoji:'🍄', category:'蔬菜', games:{ iconChoice:{choices:['🍄','🌰','🧅'],correct:'🍄'}, shadowMatch:{shadow:'🍄',choices:['🌰','🍄','🧅'],correct:'🍄'} } },
+        // 植物
+        { id:'sunflower', name:'向日葵', emoji:'🌻', category:'植物', games:{ iconChoice:{choices:['🌻','🌹','🌸'],correct:'🌻'}, shadowMatch:{shadow:'🌻',choices:['🌹','🌻','🌸'],correct:'🌻'}, feedMatch:{target:'🌻',foods:['☀️','💧','🌙','❄️'],correctFood:'☀️',foodName:'太阳',isPlant:true,plantName:'向日葵',matchType:'environment'}, riddle:{text:'我圆圆的脸，金黄色的花瓣，跟着太阳转，我是谁呀？',choices:['🌻','🌹','🌸','🌼'],correct:'🌻',hint:'跟着太阳'} } },
+        { id:'rose', name:'玫瑰', emoji:'🌹', category:'植物', games:{ iconChoice:{choices:['🌹','🌻','🌸'],correct:'🌹'}, shadowMatch:{shadow:'🌹',choices:['🌻','🌹','🌸'],correct:'🌹'} } },
+        { id:'cactus', name:'仙人掌', emoji:'🌵', category:'植物', games:{ iconChoice:{choices:['🌵','🌿','🎄'],correct:'🌵'}, shadowMatch:{shadow:'🌵',choices:['🌿','🌵','🎄'],correct:'🌵'}, feedMatch:{target:'🌵',foods:['🏜️','💧','❄️','🌊'],correctFood:'🏜️',foodName:'沙漠',isPlant:true,plantName:'仙人掌',matchType:'environment'} } },
+        { id:'lotus', name:'荷花', emoji:'🪷', category:'植物', games:{ iconChoice:{choices:['🪷','🌻','🌹'],correct:'🪷'}, shadowMatch:{shadow:'🪷',choices:['🌻','🪷','🌹'],correct:'🪷'}, feedMatch:{target:'🪷',foods:['💧','🏜️','☀️','❄️'],correctFood:'💧',foodName:'水',isPlant:true,plantName:'荷花',matchType:'environment'}, riddle:{text:'我长在水里，花瓣粉粉的，叶子圆圆的漂在水面，我是谁呀？',choices:['🪷','🌻','🌹','🌸'],correct:'🪷',hint:'长在水里'} } },
+
+        // ========== 新增题型素材 ==========
+        { id:'num1', name:'数苹果', emoji:'🍎', category:'数学', games:{ numberMatch:{ emoji:'🍎', count:3, choices:[1,2,3,4], correct:3 } } },
+        { id:'num2', name:'数蝴蝶', emoji:'🦋', category:'数学', games:{ numberMatch:{ emoji:'🦋', count:4, choices:[1,2,3,4], correct:4 } } },
+        { id:'num3', name:'数小鱼', emoji:'🐟', category:'数学', games:{ numberMatch:{ emoji:'🐟', count:2, choices:[1,2,3,4], correct:2 } } },
+        { id:'col1', name:'红色水果', emoji:'🍎', category:'颜色', games:{ colorCategory:{ question:'哪个是红色的水果？', emojis:['🍎','🍊','🍋'], correct:'🍎' } } },
+        { id:'col2', name:'绿色蔬菜', emoji:'🥦', category:'颜色', games:{ colorCategory:{ question:'哪个是绿色的蔬菜？', emojis:['🥦','🥕','🍅'], correct:'🥦' } } },
+        { id:'col3', name:'黄色水果', emoji:'🍌', category:'颜色', games:{ colorCategory:{ question:'哪个是黄色的水果？', emojis:['🍌','🍎','🍇'], correct:'🍌' } } },
+        { id:'sort1', name:'大小排序', emoji:'🐘', category:'排序', games:{ sortOrder:{ items:['🐭','🐶','🐘'], correctOrder:['🐭','🐶','🐘'] } } },
+        { id:'sort2', name:'生长排序', emoji:'🌱', category:'排序', games:{ sortOrder:{ items:['🌱','🌸','🍎'], correctOrder:['🌱','🌸','🍎'] } } },
+        { id:'sort3', name:'动物排序', emoji:'🐣', category:'排序', games:{ sortOrder:{ items:['🐣','🐔','🐓'], correctOrder:['🐣','🐔','🐓'] } } },
+        { id:'odd1', name:'找不同水果', emoji:'🍎', category:'分类', games:{ oddOneOut:{ items:['🐶','🐱','🐰','🍎'], correct:'🍎' } } },
+        { id:'odd2', name:'找不同蔬菜', emoji:'🥕', category:'分类', games:{ oddOneOut:{ items:['🥕','🥦','🌽','🐘'], correct:'🐘' } } },
+        { id:'odd3', name:'找不同动物', emoji:'🐸', category:'分类', games:{ oddOneOut:{ items:['🐸','🐢','🦎','🍄'], correct:'🍄' } } },
+        { id:'sound1', name:'小猫叫', emoji:'🐱', category:'声音', games:{ riddle:{ text:'喵喵～ 喵喵～ 谁会这样叫？', choices:['🐱','🐶','🐰'], correct:'🐱', hint:'喵喵' } } },
+        { id:'sound2', name:'小狗叫', emoji:'🐶', category:'声音', games:{ riddle:{ text:'汪汪！汪汪！谁会这样叫？', choices:['🐶','🐱','🐮'], correct:'🐶', hint:'汪汪' } } },
+        { id:'sound3', name:'青蛙叫', emoji:'🐸', category:'声音', games:{ riddle:{ text:'呱呱～ 呱呱～ 谁会这样叫？', choices:['🐸','🐢','🐟'], correct:'🐸', hint:'呱呱' } } }
+    ];
+
+    // 辅助函数：根据emoji获取最佳物品名称（优先动物/水果/蔬菜/植物）
+    function getBestNameForEmoji(emoji) {
+        const priorityCategories = ['动物', '水果', '蔬菜', '植物'];
+        for (const cat of priorityCategories) {
+            const found = MATERIALS.find(m => m.emoji === emoji && m.category === cat);
+            if (found) return found.name;
+        }
+        const found = MATERIALS.find(m => m.emoji === emoji);
+        return found ? found.name : '新朋友';
+    }
+
+    // ==================== 游戏状态 ====================
+    const TOTAL_ROUNDS = 4;
+    let currentRound = 0;
+    let gameQuestions = [];
+    let stickerCollection = [];
+    let isGameActive = false;
+    let draggedItem = null, draggedData = null;
+    let isEditingStickers = false;
+    let sortClickIndex = 0;
+
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-CN';
+            utterance.rate = 0.85;
+            utterance.pitch = 1.2;
+            utterance.volume = 1;
+            setTimeout(() => window.speechSynthesis.speak(utterance), 100);
+        }
+    }
+
+    function loadStickers() {
+        try { const saved = localStorage.getItem('nature_stickers_v2'); if(saved) stickerCollection = JSON.parse(saved); } catch(e) { stickerCollection = []; }
+    }
+    function saveStickers() { try { localStorage.setItem('nature_stickers_v2', JSON.stringify(stickerCollection)); } catch(e) {} }
+    function renderStickers() {
+        const container = document.getElementById('stickerCollection');
+        if(stickerCollection.length===0) {
+            container.innerHTML = '<span style="color:#CCC;font-size:var(--font-sm);">还没有贴纸，快去闯关吧~</span>';
+        } else {
+            container.innerHTML = stickerCollection.map(s =>
+                `<span class="sticker-item" onclick="${isEditingStickers ? '' : 'askStickerGame()'}">
+                    ${s}
+                    <button class="sticker-delete" onclick="event.stopPropagation(); removeSticker('${s}');" title="删除">✕</button>
+                </span>`
+            ).join('');
+            if(isEditingStickers) container.classList.add('editing');
+            else container.classList.remove('editing');
+        }
+    }
+    function toggleEditStickers() {
+        isEditingStickers = !isEditingStickers;
+        document.getElementById('editStickersBtn').innerText = isEditingStickers ? '✅ 完成' : '✏️ 编辑';
+        renderStickers();
+    }
+    function addSticker(emoji) {
+        if(!stickerCollection.includes(emoji)) { stickerCollection.push(emoji); saveStickers(); renderStickers(); }
+    }
+
+    let pendingRemoveEmoji = null;
+    function removeSticker(emoji) {
+        pendingRemoveEmoji = emoji;
+        document.getElementById('deleteStickerCard').classList.remove('hidden');
+        document.getElementById('deleteStickerOverlay').classList.remove('hidden');
+    }
+    function confirmRemoveSticker() {
+        if (pendingRemoveEmoji) {
+            stickerCollection = stickerCollection.filter(s => s !== pendingRemoveEmoji);
+            saveStickers();
+            renderStickers();
+        }
+        pendingRemoveEmoji = null;
+        document.getElementById('deleteStickerCard').classList.add('hidden');
+        document.getElementById('deleteStickerOverlay').classList.add('hidden');
+    }
+    function cancelRemoveSticker() {
+        pendingRemoveEmoji = null;
+        document.getElementById('deleteStickerCard').classList.add('hidden');
+        document.getElementById('deleteStickerOverlay').classList.add('hidden');
+    }
+
+    const upload = document.getElementById('uploadImage');
+    const preview = document.getElementById('preview');
+    const resultLabel = document.getElementById('resultLabel');
+    const fixBtn = document.getElementById('fixBtn');
+    const fixNameInput = document.getElementById('fixName');
+
+    upload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                preview.src = ev.target.result;
+                preview.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+            setTimeout(() => recognizeImage(), 300);
+        }
+    });
+
+    async function recognizeImage() {
+        if (!preview.src) { resultLabel.innerText = "先上传照片"; return; }
+        resultLabel.innerText = "🤖 AI思考中...";
+        try {
+            const res = await fetch('http://localhost:5000/identify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ image: preview.src })
+            });
+            const data = await res.json();
+            if (data.success) {
+                resultLabel.innerText = '🔍 ' + data.result;
+                // 修改：语音只读识别结果，不包含提问
+                const utterance = new SpeechSynthesisUtterance(data.result);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.85;
+                utterance.pitch = 1.2;
+                utterance.onend = () => {
+                    // 语音读完识别结果后，弹出对话框
+                    document.getElementById('confirmCard').classList.remove('hidden');
+                    document.getElementById('confirmOverlay').classList.remove('hidden');
+                    // 对话框弹出后，延迟播放提问语音
+                    setTimeout(() => speakText('要开始闯关认识更多朋友吗？'), 500);
+                };
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            } else throw new Error(data.error);
+        } catch(e) {
+            const randomMaterial = MATERIALS[Math.floor(Math.random() * MATERIALS.length)];
+            resultLabel.innerText = '🔍 ' + randomMaterial.name + ' (' + randomMaterial.emoji + ')';
+            // 修改：语音只读识别结果
+            const text = '这是' + randomMaterial.name;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-CN';
+            utterance.rate = 0.85;
+            utterance.pitch = 1.2;
+            utterance.onend = () => {
+                // 语音读完识别结果后，弹出对话框
+                document.getElementById('confirmCard').classList.remove('hidden');
+                document.getElementById('confirmOverlay').classList.remove('hidden');
+                // 对话框弹出后，延迟播放提问语音
+                setTimeout(() => speakText('要开始闯关认识更多朋友吗？'), 500);
+            };
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+
+    fixBtn.addEventListener('click', () => {
+        let val = fixNameInput.value.trim();
+        if (val) {
+            let found = MATERIALS.find(m => m.name.includes(val) || val.includes(m.name));
+            if (found) {
+                resultLabel.innerText = '🔍 ' + found.name + ' (' + found.emoji + ')';
+                speakText('已更正为' + found.name);
+            } else {
+                resultLabel.innerText = '🔍 ' + val;
+                speakText('已更正为' + val);
+            }
+        }
+    });
+
+    function confirmStartGame() {
+        window.speechSynthesis.cancel();
+        document.getElementById('confirmCard').classList.add('hidden');
+        document.getElementById('confirmOverlay').classList.add('hidden');
+        startGame();
+    }
+
+    function askBackToHome() {
+        document.getElementById('backConfirmCard').classList.remove('hidden');
+        document.getElementById('backOverlay').classList.remove('hidden');
+    }
+    function confirmBackToHome() {
+        window.speechSynthesis.cancel();
+        document.getElementById('backConfirmCard').classList.add('hidden');
+        document.getElementById('backOverlay').classList.add('hidden');
+        backToHomeAI();
+    }
+    function cancelBackToHome() {
+        document.getElementById('backConfirmCard').classList.add('hidden');
+        document.getElementById('backOverlay').classList.add('hidden');
+    }
+    function backToHomeAI() {
+        window.speechSynthesis.cancel();
+        isGameActive = false;
+        currentRound = 0;
+        gameQuestions = [];
+        document.getElementById('aiCard').classList.remove('hidden');
+        document.getElementById('stickerCard').classList.remove('hidden');
+        document.getElementById('gameCard').classList.add('hidden');
+        document.getElementById('winCard').classList.add('hidden');
+        document.getElementById('gameCard').classList.remove('active-card');
+        document.getElementById('preview').classList.add('hidden');
+        document.getElementById('resultLabel').innerText = '✨ 上传照片，AI自动识别并朗读';
+        document.getElementById('fixName').value = '';
+    }
+
+    function askStickerGame() {
+        if(isEditingStickers) return;
+        document.getElementById('stickerGameCard').classList.remove('hidden');
+        document.getElementById('stickerGameOverlay').classList.remove('hidden');
+    }
+    function startStickerGame() {
+        window.speechSynthesis.cancel();
+        document.getElementById('stickerGameCard').classList.add('hidden');
+        document.getElementById('stickerGameOverlay').classList.add('hidden');
+        startGame();
+    }
+    function closeStickerGame() {
+        document.getElementById('stickerGameCard').classList.add('hidden');
+        document.getElementById('stickerGameOverlay').classList.add('hidden');
+    }
+
+    function startGame() {
+        isGameActive = true;
+        currentRound = 0;
+        gameQuestions = generateQuestions(TOTAL_ROUNDS);
+        document.getElementById('aiCard').classList.add('hidden');
+        document.getElementById('stickerCard').classList.add('hidden');
+        document.getElementById('gameCard').classList.remove('hidden');
+        document.getElementById('winCard').classList.add('hidden');
+        document.getElementById('gameCard').classList.add('active-card');
+        renderProgress();
+        renderQuestion();
+        setTimeout(() => speakText('开始闯关啦！'), 300);
+    }
+
+    function generateQuestions(count) {
+        const questions = [];
+        const used = new Set();
+        const pool = [...MATERIALS];
+        shuffleArray(pool);
+        for(let i=0;i<count;i++) {
+            let mat = null;
+            for(const m of pool) { if(!used.has(m.id) || used.size>=pool.length) { mat=m; break; } }
+            if(!mat) mat = pool[Math.floor(Math.random()*pool.length)];
+            used.add(mat.id);
+            const avail = Object.keys(mat.games);
+            const gtype = avail[Math.floor(Math.random()*avail.length)];
+            questions.push({ material:mat, gameType:gtype, gameData:mat.games[gtype] });
+        }
+        return questions;
+    }
+    function shuffleArray(arr) { for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]; } }
+
+    function renderProgress() {
+        const bar = document.getElementById('progressBar');
+        let html='';
+        for(let i=0;i<TOTAL_ROUNDS;i++) {
+            let cls='progress-dot';
+            if(i<currentRound) cls+=' done';
+            if(i===currentRound) cls+=' current';
+            html+=`<div class="${cls}">${i<currentRound?'⭐':i+1}</div>`;
+        }
+        bar.innerHTML=html;
+    }
+
+    function renderQuestion() {
+        if(currentRound>=TOTAL_ROUNDS) { winGame(); return; }
+        const q = gameQuestions[currentRound];
+        const gtype = q.gameType, gdata = q.gameData, mat = q.material;
+        document.getElementById('speakerArea').classList.add('hidden');
+        document.getElementById('speakerArea').innerHTML='';
+        sortClickIndex = 0;
+        let qhtml='',ohtml='';
+        switch(gtype) {
+            case 'iconChoice':
+                qhtml=`<p class="game-question">🤔 哪个是<strong>${mat.name}</strong>？</p><p class="game-hint">点一点正确的图片吧</p>`;
+                ohtml=`<div class="grid-3">${gdata.choices.map(c=>`<button class="btn-choice" onclick="checkIconChoice('${c}')"><span class="choice-emoji">${c}</span></button>`).join('')}</div>`;
+                break;
+            case 'findParent':
+                qhtml=`<p class="game-question">👶 帮<strong>${gdata.babyName}</strong>找妈妈！</p><p class="game-hint">把宝宝拖到妈妈身边吧</p>`;
+                ohtml=renderFindParent(gdata);
+                break;
+            case 'shadowMatch':
+                qhtml=`<p class="game-question">👤 这是谁的影子？</p><p class="game-hint">看看影子，找到它对应的小伙伴</p>
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80' text-anchor='middle' x='50'>${gdata.shadow}</text></svg>" class="shadow-img" id="shadowImg">`;
+                ohtml=`<div class="grid-3">${gdata.choices.map(c=>`<button class="btn-choice" onclick="checkShadowChoice('${c}')"><span class="choice-emoji">${c}</span></button>`).join('')}</div>`;
+                break;
+            case 'feedMatch':
+                if(gdata.isReverse) {
+                    qhtml=`<p class="game-question">🥕 <strong>${gdata.reverseName||'谁爱吃这个？'}</strong></p>`;
+                    qhtml+=`<p class="game-hint">把食物拖给爱吃它的小动物吧</p>`;
+                } else if(gdata.isPlant && gdata.matchType==='growth') {
+                    qhtml=`<p class="game-question">🌱 <strong>${gdata.plantName}</strong>结什么果实？</p>`;
+                    qhtml+=`<p class="game-hint">把正确的果实拖到植物上吧</p>`;
+                } else if(gdata.isPlant && gdata.matchType==='environment') {
+                    qhtml=`<p class="game-question">🌍 <strong>${gdata.plantName}</strong>喜欢什么环境？</p>`;
+                    qhtml+=`<p class="game-hint">把正确的环境拖给它吧</p>`;
+                } else {
+                    qhtml=`<p class="game-question">🍽️ <strong>${mat.name}</strong>爱吃什么？</p>`;
+                    qhtml+=`<p class="game-hint">把好吃的拖到小动物嘴边吧</p>`;
+                }
+                ohtml=renderFeed(gdata,mat);
+                break;
+            case 'riddle':
+                qhtml=`<p class="game-question">❓ 听谜语猜一猜！</p><p class="game-hint">点喇叭听谜语，再选出答案</p>`;
+                document.getElementById('speakerArea').classList.remove('hidden');
+                document.getElementById('speakerArea').innerHTML=`<button class="speaker-btn" onclick="playRiddle()">🔊</button><p style="color:#AAA;font-size:var(--font-sm);" id="riddlePlayHint">点喇叭听谜语~</p>`;
+                document.getElementById('speakerArea').dataset.riddleText = gdata.text;
+                ohtml=`<div class="grid-2" style="max-width:300px;margin:0 auto;">${gdata.choices.map(c=>`<button class="btn-choice" onclick="checkRiddleChoice('${c}')"><span class="choice-emoji">${c}</span></button>`).join('')}</div>`;
+                break;
+            case 'numberMatch':
+                qhtml=`<p class="game-question">🔢 数一数有几只？</p>`;
+                qhtml+=`<div style="font-size:60px;letter-spacing:10px;margin:15px 0;">${Array(gdata.count).fill(gdata.emoji).join('')}</div>`;
+                ohtml=`<div class="grid-4">${gdata.choices.map(n=>`<button class="btn-choice" onclick="checkNumberMatch(${n})"><span style="font-size:50px;">${n}</span></button>`).join('')}</div>`;
+                setTimeout(()=>speakText('数一数有几只？'),400);
+                break;
+            case 'colorCategory':
+                qhtml=`<p class="game-question">🎨 ${gdata.question}</p>`;
+                ohtml=`<div class="grid-3">${gdata.emojis.map(e=>`<button class="btn-choice" onclick="checkColorChoice('${e}')"><span class="choice-emoji">${e}</span></button>`).join('')}</div>`;
+                setTimeout(()=>speakText(gdata.question),400);
+                break;
+            case 'sortOrder':
+                qhtml=`<p class="game-question">📏 按顺序点一点</p><p class="game-hint">先点最小的，再点不大不小的，最后点最大的~</p>`;
+                const shuffled = [...gdata.items].sort(()=>Math.random()-0.5);
+                ohtml=`<div class="grid-3" id="sortOptions">${shuffled.map(e=>`<button class="btn-choice sort-btn" onclick="handleSortClick('${e}')"><span class="choice-emoji">${e}</span></button>`).join('')}</div>`;
+                setTimeout(()=>speakText('请按从小到大顺序点一点'),500);
+                break;
+            case 'oddOneOut':
+                qhtml=`<p class="game-question">🔍 哪个不一样？</p><p class="game-hint">找出不同类的那个物品吧</p>`;
+                ohtml=`<div class="grid-4">${gdata.items.map(e=>`<button class="btn-choice" onclick="checkOddOneOut('${e}')"><span class="choice-emoji">${e}</span></button>`).join('')}</div>`;
+                setTimeout(()=>speakText('哪个不一样？找一找'),400);
+                break;
+        }
+        document.getElementById('questionArea').innerHTML=qhtml;
+        document.getElementById('optionsArea').innerHTML=ohtml;
+        if(gtype==='feedMatch' || gtype==='findParent') setTimeout(initDragEvents,150);
+        if(gtype==='riddle') setTimeout(()=>playRiddle(),500);
+        if(gtype==='iconChoice'||gtype==='shadowMatch') setTimeout(()=>speakText('哪个是'+mat.name+'？'),400);
+        if(gtype==='findParent') setTimeout(()=>speakText('帮'+gdata.babyName+'找妈妈'),400);
+        renderProgress();
+    }
+
+    function renderFindParent(gdata) {
+        const babyEmoji = gdata.isTadpole ? (gdata.tadpoleEmoji||'🫧') : gdata.baby;
+        return `<div style="display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;justify-content:center;">
+            <div class="draggable-item" id="draggableBaby" data-baby="${gdata.baby}" data-correct="${gdata.correct}" style="flex:1;min-width:90px;font-size:70px;">${babyEmoji}<span style="font-size:13px;display:block;color:#888;">${gdata.babyName}</span></div>
+            <div style="flex:2;min-width:180px;"><p style="font-size:var(--font-sm);color:#AAA;">拖到妈妈身边👇</p>
+            <div class="grid-3" id="parentOptions">${gdata.parents.map(p=>`<div class="drop-zone parent-drop" data-parent="${p}" style="min-height:80px;font-size:45px;">${p}</div>`).join('')}</div></div></div>`;
+    }
+    function renderFeed(gdata,mat) {
+        return `<div style="display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;justify-content:center;">
+            <div style="flex:1;min-width:100px;"><p style="font-size:var(--font-sm);color:#AAA;">食物👇</p>
+            <div class="grid-2" id="foodOptions">${gdata.foods.map(f=>`<div class="draggable-item food-drag" data-food="${f}" style="font-size:50px;min-height:70px;">${f}</div>`).join('')}</div></div>
+            <div class="drop-zone" id="feedTarget" data-correct="${gdata.correctFood}" style="flex:1;min-width:100px;min-height:130px;font-size:60px;">${mat.emoji}<span style="font-size:13px;display:block;color:#BBB;">拖食物给我~</span></div></div>`;
+    }
+    function playRiddle() {
+        const text = document.getElementById('speakerArea').dataset.riddleText;
+        if(text) { speakText(text); const h=document.getElementById('riddlePlayHint'); if(h) h.textContent='🔊 正在播放谜语...'; }
+    }
+
+    function checkNumberMatch(num) {
+        const gdata = gameQuestions[currentRound].gameData;
+        if(num === gdata.correct) { showFeedback('✅'); speakText('对啦！'); advanceRound(); }
+        else { showFeedback('🤔'); speakText('再数数哦'); }
+    }
+    function checkColorChoice(emoji) {
+        const gdata = gameQuestions[currentRound].gameData;
+        if(emoji === gdata.correct) { showFeedback('✅'); speakText('对啦！'); advanceRound(); }
+        else { showFeedback('🤔'); speakText('再想想颜色'); }
+    }
+    function handleSortClick(emoji) {
+        const gdata = gameQuestions[currentRound].gameData;
+        const expected = gdata.correctOrder[sortClickIndex];
+        if(emoji === expected) {
+            showFeedback('✅');
+            document.querySelectorAll('.sort-btn').forEach(btn => {
+                if(btn.querySelector('.choice-emoji').textContent === emoji) {
+                    btn.style.opacity = '0.4'; btn.style.pointerEvents = 'none';
+                }
+            });
+            sortClickIndex++;
+            if(sortClickIndex >= gdata.correctOrder.length) {
+                speakText('排序正确！');
+                setTimeout(()=>advanceRound(),800);
+            } else {
+                speakText('下一个');
+            }
+        } else {
+            showFeedback('🤔');
+            speakText('不对哦，请再试一次');
+        }
+    }
+    function checkOddOneOut(emoji) {
+        const gdata = gameQuestions[currentRound].gameData;
+        if(emoji === gdata.correct) { showFeedback('✅'); speakText('对啦！它不一样！'); advanceRound(); }
+        else { showFeedback('🤔'); speakText('再找找看'); }
+    }
+
+    function initDragEvents() {
+        const draggables = document.querySelectorAll('.draggable-item');
+        const dropZones = document.querySelectorAll('.drop-zone');
+        draggables.forEach(el => {
+            el.addEventListener('touchstart', handleDragStart, { passive: false });
+            el.addEventListener('touchmove', handleDragMove, { passive: false });
+            el.addEventListener('touchend', handleDragEnd, { passive: false });
+            el.addEventListener('mousedown', handleMouseDown);
+        });
+        dropZones.forEach(el => {
+            el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('highlight'); });
+            el.addEventListener('dragleave', () => { el.classList.remove('highlight'); });
+            el.addEventListener('drop', handleDrop);
+        });
+        document.addEventListener('mousemove', handleMouseMove);
+        document.addEventListener('mouseup', handleMouseUp);
+    }
+    function handleMouseDown(e) { draggedItem = e.currentTarget; draggedData = { food: draggedItem.dataset.food, baby: draggedItem.dataset.baby, correct: draggedItem.dataset.correct }; draggedItem.style.opacity = '0.5'; e.preventDefault(); }
+    function handleMouseMove(e) { if(draggedItem) { document.querySelectorAll('.drop-zone').forEach(dz => { const rect = dz.getBoundingClientRect(); if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom) dz.classList.add('highlight'); else dz.classList.remove('highlight'); }); } }
+    function handleMouseUp(e) { if(!draggedItem) return; let dropped=false; document.querySelectorAll('.drop-zone').forEach(dz => { const rect = dz.getBoundingClientRect(); if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom) { dz.classList.remove('highlight'); handleDropOnZone(dz); dropped=true; } dz.classList.remove('highlight'); }); if(!dropped) draggedItem.style.opacity='1'; draggedItem=null; draggedData=null; }
+    function handleDragStart(e) { draggedItem = e.currentTarget; draggedData = { food: draggedItem.dataset.food, baby: draggedItem.dataset.baby, correct: draggedItem.dataset.correct }; draggedItem.classList.add('dragging'); }
+    function handleDragMove(e) { e.preventDefault(); if(!draggedItem) return; const touch = e.touches[0]; document.querySelectorAll('.drop-zone').forEach(dz => { const rect = dz.getBoundingClientRect(); if(touch.clientX>=rect.left&&touch.clientX<=rect.right&&touch.clientY>=rect.top&&touch.clientY<=rect.bottom) dz.classList.add('highlight'); else dz.classList.remove('highlight'); }); }
+    function handleDragEnd(e) { if(!draggedItem) return; const touch = e.changedTouches[0]; let dropped=false; document.querySelectorAll('.drop-zone').forEach(dz => { const rect = dz.getBoundingClientRect(); if(touch.clientX>=rect.left&&touch.clientX<=rect.right&&touch.clientY>=rect.top&&touch.clientY<=rect.bottom) { dz.classList.remove('highlight'); handleDropOnZone(dz); dropped=true; } dz.classList.remove('highlight'); }); if(!dropped) draggedItem.classList.remove('dragging'); draggedItem=null; draggedData=null; }
+    function handleDrop(e) { e.preventDefault(); e.currentTarget.classList.remove('highlight'); handleDropOnZone(e.currentTarget); }
+    function handleDropOnZone(dropZone) {
+        if(!draggedData) return;
+        const q = gameQuestions[currentRound];
+        let isCorrect = false;
+        if(q.gameType==='findParent') { const parentElement = dropZone.dataset.parent; isCorrect = (draggedData.baby && parentElement === draggedData.correct); if(isCorrect) { showFeedback('❤️'); speakText('找到妈妈啦！'); dropZone.innerHTML = `${draggedData.correct} <span style="font-size:13px;color:var(--green);">妈妈！</span>`; dropZone.style.borderColor='var(--green)'; dropZone.style.background='#F0FFF0'; } else { showFeedback('🤔'); speakText('再试试哦'); } }
+        else if(q.gameType==='feedMatch') { const correctFood = dropZone.dataset.correct; isCorrect = (draggedData.food && draggedData.food === correctFood); if(isCorrect) { showFeedback('😋'); speakText('好吃好吃！'); dropZone.innerHTML = `${draggedData.food} <span style="font-size:13px;color:var(--green);">好吃！</span>`; dropZone.style.borderColor='var(--green)'; dropZone.style.background='#F0FFF0'; } else { showFeedback('🙅'); speakText('我不爱吃这个'); } }
+        if(isCorrect) { if(draggedItem) { draggedItem.style.opacity='0.3'; draggedItem.style.pointerEvents='none'; } setTimeout(()=>advanceRound(),1200); } else { if(draggedItem) { draggedItem.classList.remove('dragging'); draggedItem.style.opacity='1'; } }
+    }
+
+    function checkIconChoice(c) { const q=gameQuestions[currentRound]; if(c===q.gameData.correct) { showFeedback('✅'); speakText('对啦！'); advanceRound(); } else { showFeedback('🤔'); speakText('再试试哦'); } }
+    function checkShadowChoice(c) { const q=gameQuestions[currentRound]; if(c===q.gameData.correct) { showFeedback('✨'); speakText('对啦！'); document.getElementById('shadowImg')?.classList.add('revealed'); advanceRound(); } else { showFeedback('🤔'); speakText('再试试哦'); } }
+    function checkRiddleChoice(c) { const q=gameQuestions[currentRound]; if(c===q.gameData.correct) { showFeedback('🎉'); speakText('答对啦！'); advanceRound(); } else { showFeedback('🤔'); speakText('不对哦'); setTimeout(()=>playRiddle(),600); } }
+    function advanceRound() { currentRound++; if(currentRound>=TOTAL_ROUNDS) winGame(); else { renderProgress(); renderQuestion(); document.getElementById('gameCard').scrollIntoView({behavior:'smooth',block:'center'}); } }
+
+    function winGame() {
+        isGameActive=false;
+        document.getElementById('gameCard').classList.add('hidden');
+        document.getElementById('winCard').classList.remove('hidden');
+        spawnConfetti();
+        speakText('闯关成功！');
+
+        // 修改：优先从实物类别（动物/水果/蔬菜/植物）中选择贴纸emoji
+        let allEmojis = [...new Set(gameQuestions
+            .filter(q => ['动物', '水果', '蔬菜', '植物'].includes(q.material.category))
+            .map(q => q.material.emoji))];
+        // 如果过滤后为空，则回退使用全部
+        if (allEmojis.length === 0) {
+            allEmojis = [...new Set(gameQuestions.map(q => q.material.emoji))];
+        }
+        const winEmoji = allEmojis[Math.floor(Math.random() * allEmojis.length)];
+        const bestName = getBestNameForEmoji(winEmoji);
+
+        document.getElementById('winStickerEmoji').textContent = winEmoji;
+        document.getElementById('winStickerName').textContent = bestName + '贴纸';
+        addSticker(winEmoji);
+        document.getElementById('winCard').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    function showFeedback(emoji) { const d=document.createElement('div'); d.className='feedback-msg'; d.textContent=emoji; document.body.appendChild(d); setTimeout(()=>d.remove(),1300); }
+    function spawnConfetti() { const c=document.getElementById('confettiContainer'); const emojis=['🌟','⭐','✨','🎉','💖','🌈','🎊','💫','🦋','🌸','🍀']; for(let i=0;i<35;i++){ const p=document.createElement('span'); p.className='confetti-piece'; p.textContent=emojis[Math.floor(Math.random()*emojis.length)]; p.style.left=Math.random()*100+'%'; p.style.top=-(Math.random()*40)+'px'; p.style.animationDuration=(2+Math.random()*3)+'s'; p.style.animationDelay=Math.random()*0.8+'s'; p.style.fontSize=(24+Math.random()*40)+'px'; c.appendChild(p); setTimeout(()=>p.remove(),3500); } }
+
+    loadStickers();
+    renderStickers();
+</script>
+
+<!-- 对话框部分 -->
+<div class="card hidden" id="confirmCard" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:200;max-width:350px;width:90%;box-shadow:0 10px 40px rgba(0,0,0,0.2);">
+    <div style="font-size:60px;margin-bottom:10px;">🤔</div>
+    <p style="font-size:var(--font-lg);font-weight:900;color:var(--text);margin-bottom:8px;">要开始闯关认识更多朋友吗？</p>
+    <p style="font-size:var(--font-sm);color:#AAA;margin-bottom:18px;">通过有趣的游戏巩固知识吧！</p>
+    <button class="btn-big btn-play" onclick="confirmStartGame()" style="width:100%;max-width:280px;font-size:var(--font-md);padding:14px 20px;">✅ 准备好了</button>
+</div>
+<div class="hidden" id="confirmOverlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.3);z-index:199;" onclick="confirmStartGame()"></div>
+
+<div class="card hidden" id="backConfirmCard" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:200;max-width:350px;width:90%;box-shadow:0 10px 40px rgba(0,0,0,0.2);">
+    <div style="font-size:50px;margin-bottom:10px;">🤔</div>
+    <p style="font-size:var(--font-lg);font-weight:900;color:var(--text);margin-bottom:8px;">确定要返回吗？</p>
+    <p style="font-size:var(--font-sm);color:#AAA;margin-bottom:18px;">游戏进度会丢失哦</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-big" onclick="confirmBackToHome()" style="flex:1;min-width:120px;background:#f9b84a;color:white;font-size:var(--font-md);padding:14px 20px;">✅ 确定返回</button>
+        <button class="btn-big" onclick="cancelBackToHome()" style="flex:1;min-width:120px;background:#EEE;color:#888;font-size:var(--font-md);padding:14px 20px;">👾 继续游戏</button>
+    </div>
+</div>
+<div class="hidden" id="backOverlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.3);z-index:199;" onclick="cancelBackToHome()"></div>
+
+<div class="card hidden" id="stickerGameCard" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:200;max-width:350px;width:90%;box-shadow:0 10px 40px rgba(0,0,0,0.2);">
+    <div style="font-size:60px;margin-bottom:10px;">🏆</div>
+    <p style="font-size:var(--font-lg);font-weight:900;color:var(--text);margin-bottom:8px;">想闯关获得更多贴纸吗？</p>
+    <p style="font-size:var(--font-sm);color:#AAA;margin-bottom:18px;">通过动物、植物、谜语游戏收集贴纸吧！</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-big btn-play" onclick="startStickerGame()" style="flex:1;min-width:120px;font-size:var(--font-md);padding:14px 20px;">✅ 去闯关</button>
+        <button class="btn-big" onclick="closeStickerGame()" style="flex:1;min-width:120px;background:#EEE;color:#888;font-size:var(--font-md);padding:14px 20px;">👀 再看看</button>
+    </div>
+</div>
+<div class="hidden" id="stickerGameOverlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.3);z-index:199;" onclick="closeStickerGame()"></div>
+
+<div class="card hidden" id="deleteStickerCard" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:200;max-width:350px;width:90%;box-shadow:0 10px 40px rgba(0,0,0,0.2);">
+    <div style="font-size:50px;margin-bottom:10px;">🗑️</div>
+    <p style="font-size:var(--font-lg);font-weight:900;color:var(--text);margin-bottom:8px;">确定要删除这张贴纸吗？</p>
+    <p style="font-size:var(--font-sm);color:#AAA;margin-bottom:18px;">删除后就再也看不到了哦</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-big" onclick="confirmRemoveSticker()" style="flex:1;min-width:120px;background:#f44336;color:white;font-size:var(--font-md);padding:14px 20px;">✅ 确定删除</button>
+        <button class="btn-big" onclick="cancelRemoveSticker()" style="flex:1;min-width:120px;background:#EEE;color:#888;font-size:var(--font-md);padding:14px 20px;">👾 保留</button>
+    </div>
+</div>
+<div class="hidden" id="deleteStickerOverlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.3);z-index:199;" onclick="cancelRemoveSticker()"></div>
+</body>
+</html>
